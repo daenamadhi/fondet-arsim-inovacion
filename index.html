@@ -24,7 +24,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-lang=sq] [lang=en],:root[data-lang=en] [lang=sq]{display:none}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent)}
@@ -37,24 +37,33 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:800;margin:0 0 1
 h3{font-size:18px;line-height:1.25;margin:0 0 6px}
 p{margin:0 0 12px;max-width:68ch}
 small,.meta{color:var(--muted)}
-header.band{padding-block:10px 0}
+/* Site header: one bar with logo, name, menu and language; the menu drops to a second row below 1400px and behind a button at 900px and below. */
+header.band{padding-block:0;position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--rule)}
+.hd{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav lang";align-items:center;column-gap:28px}
+.logo{flex:none}.logo rect{fill:var(--accent)}.logo path{fill:var(--panel)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.menu{grid-area:menu;display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:var(--ink);background:none;border:1.5px solid var(--rule);border-radius:6px;cursor:pointer}
 .nb{white-space:nowrap}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
-.brand{font-size:16px;line-height:1.2;font-weight:800;color:var(--ink);text-decoration:none}
+.brand{grid-area:brand;display:inline-flex;align-items:center;gap:10px;min-height:52px;font-size:16px;line-height:1.2;font-weight:800;color:var(--ink);text-decoration:none}
 .ind{font-size:14px;color:var(--muted);margin:0 0 10px;max-width:none}
-.lang{margin-left:auto;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.lang{grid-area:lang;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 :root[data-lang] .lang[lang]{display:inline-block}
 .lang:hover{color:var(--accent)}
 .lead{font-size:clamp(18px,1.55vw,20px);max-width:none;text-wrap:pretty}
-nav.scroll{display:flex;flex-wrap:wrap;gap:0 22px;border-block:1px solid var(--rule);font-weight:500;white-space:nowrap}
-nav.scroll a{text-decoration:none;padding-block:10px}
+nav.scroll{grid-area:nav;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 20px;font-size:15px;font-weight:500;white-space:nowrap}
+nav.scroll a{display:flex;align-items:center;min-height:60px;text-decoration:none}
 nav.scroll a[aria-current=page]{font-weight:800;box-shadow:inset 0 -3px var(--accent)}
-.hero{padding-block:clamp(22px,3.2vw,40px) 20px}
+@media(max-width:1399px){.hd{grid-template-columns:1fr auto;grid-template-areas:"brand lang" "nav nav"}nav.scroll{justify-content:flex-start;border-top:1px solid var(--rule)}nav.scroll a{min-height:44px}}
+@media(max-width:900px){.hd{grid-template-columns:1fr auto auto;grid-template-areas:"brand menu lang" "nav nav nav";column-gap:14px}.menu{display:inline-flex}nav.scroll{display:none}.hd.open nav.scroll{display:flex;flex-direction:column;padding-block:6px}nav.scroll a[aria-current=page]{box-shadow:inset 3px 0 var(--accent);padding-left:12px}}
+.hero{padding-block:clamp(24px,3.4vw,44px)}
+.stats{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,56px)}
+.stats li{border-left:3px solid var(--accent);padding-left:14px;font-size:14px;color:var(--muted)}
+.stats b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.15;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats a{display:block;color:inherit;text-decoration:none}.stats a span{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}.stats a:hover b{color:var(--accent)}
 /* Pages: the catalogue is the home page; the navbar shows one .page section at a time (data-page on the root element). */
-.page,.hero,.brand{display:none}
+.page,.hero{display:none}
 .page{background:var(--panel)}
 :root[data-page=katalogu] :is(#katalogu,.hero),:root[data-page=hapat] #hapat,:root[data-page=strukturat] #strukturat,:root[data-page=pas2027] #pas2027,:root[data-page=jashte] #jashte,:root[data-page=burimet] #burimet,:root:not([data-page]) :is(.page,.hero){display:block}
-:root[data-page]:not([data-page=katalogu]) .brand{display:inline}
 #katalogu{background:var(--panel)}
 /* Dropdown labels: keep each one to about 35 characters (it must fit a 324px box), or it is cut on a 360px phone. The filter columns below stay at least 389px wide. */
 .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
@@ -122,8 +131,13 @@ dd.tip{color:var(--accent);font-weight:500}
 .cols div{border-top:2px solid currentColor;padding-top:12px}
 .cols b{display:block;font-size:18px;margin-bottom:4px}
 footer{font-size:14px;color:var(--muted)}
-footer p{max-width:90ch;margin:0}
-footer.band{padding-block:20px}
+footer p{max-width:60ch;margin:6px 0 0}
+footer.band{padding-block:clamp(24px,3vw,40px)}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px)}
+@media(max-width:700px){.ft{grid-template-columns:minmax(0,1fr)}}
+.fnav{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:0 32px;align-content:start}
+.fnav b{grid-column:1/-1;color:var(--ink);padding-block:14px 4px}
+.fnav a{color:var(--ink);padding-block:10px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:13px}.stack td:empty{display:none}#list td:first-child{width:auto}#list tr.f{border-bottom:1px solid var(--rule)}#list td{border:0;padding:3px 0}.stack td.full{padding-inline-start:0}.stack td.full::before{display:none}#list td.mx{width:auto;font-weight:700}#list td::before{content:attr(data-l) ": ";float:none;width:auto;margin:0;display:inline;font-weight:400}#list td:first-child::before,#list td.full::before{display:none}nav.scroll{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -134,12 +148,11 @@ footer.band{padding-block:20px}
 <body>
 
 <header class="band">
- <div class="wrap">
-  <div class="top">
-   <a class="brand" href="#" data-p="katalogu"><span lang="sq">Fondet për arsim dhe inovacion</span><span lang="en">Funding for education and innovation</span></a>
-   <button type="button" class="lang" id="l-sw" lang="en">English</button>
-  </div>
-  <nav class="scroll" aria-label="Faqet / Pages">
+ <div class="wrap hd" id="hd">
+  <a class="brand" href="#" data-p="katalogu"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="5"/><path d="M10 7h13v4H14v3h7v4h-7v7h-4z"/></svg><span><span lang="sq">Fondet për arsim dhe inovacion</span><span lang="en">Funding for education and innovation</span></span></a>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="vh"><span lang="sq">Menyja</span><span lang="en">Menu</span></span></button>
+  <button type="button" class="lang" id="l-sw" lang="en">English</button>
+  <nav class="scroll" id="nav" aria-label="Faqet / Pages">
    <a href="#" data-p="katalogu"><span lang="sq">Katalogu i fondeve</span><span lang="en">Catalogue of funds</span></a>
    <a href="#/hapat" data-p="hapat"><span lang="sq">Si të aplikoni</span><span lang="en">How to apply</span></a>
    <a href="#/strukturat" data-p="strukturat"><span lang="sq">Kontaktet në Shqipëri</span><span lang="en">Contacts in Albania</span></a>
@@ -147,13 +160,21 @@ footer.band{padding-block:20px}
    <a href="#/jashte" data-p="jashte"><span lang="sq">Fonde që nuk vlejnë</span><span lang="en">Funds that won’t work</span></a>
    <a href="#/burimet" data-p="burimet"><span lang="sq">Burimet</span><span lang="en">Sources</span></a>
   </nav>
-  <div class="hero">
-   <p class="ind"><span lang="sq">Udhëzues i pavarur · informacioni i verifikuar më <span class="nb">22–23 dhjetor 2026</span></span><span lang="en">Independent guide · information checked on <span class="nb">22–23 December 2026</span></span></p>
-   <h1><span lang="sq">Fondet e BE-së dhe ato ndërkombëtare për arsim dhe inovacion</span><span lang="en">EU and international funding for education and innovation</span></h1>
-   <p class="lead"><span lang="sq">Ky udhëzues përmbledh fondet e Bashkimit Evropian dhe ato ndërkombëtare që institucionet shqiptare mund të përdorin për arsimin, kërkimin shkencor dhe inovacionin. Filtroni katalogun sipas llojit të institucionit tuaj, shihni shumën maksimale që jep çdo fond dhe hapeni për të parë kushtet, afatet, faqen e tij dhe ku aplikohet.</span><span lang="en">This guide brings together the EU and international funds that Albanian institutions can use for education, research and innovation. Filter the catalogue by your type of institution, see the maximum each fund pays, then open any fund to see its terms, deadlines, its own page and where to apply.</span></p>
-  </div>
  </div>
 </header>
+
+<div class="band hero">
+ <div class="wrap">
+  <p class="ind"><span lang="sq">Udhëzues i pavarur</span><span lang="en">Independent guide</span></p>
+  <h1><span lang="sq">Fondet e BE-së dhe ato ndërkombëtare për arsim dhe inovacion</span><span lang="en">EU and international funding for education and innovation</span></h1>
+  <p class="lead"><span lang="sq">Ky udhëzues përmbledh fondet e Bashkimit Evropian dhe ato ndërkombëtare që institucionet shqiptare mund të përdorin për arsimin, kërkimin shkencor dhe inovacionin. Filtroni katalogun sipas llojit të institucionit tuaj, shihni shumën maksimale që jep çdo fond dhe hapeni për të parë kushtet, afatet, faqen e tij dhe ku aplikohet.</span><span lang="en">This guide brings together the EU and international funds that Albanian institutions can use for education, research and innovation. Filter the catalogue by your type of institution, see the maximum each fund pays, then open any fund to see its terms, deadlines, its own page and where to apply.</span></p>
+  <ul class="stats">
+   <li><b id="n-f">–</b><span lang="sq">fonde në katalog</span><span lang="en">funds in the catalogue</span></li>
+   <li><a href="#/strukturat" data-p="strukturat"><b id="n-s">–</b><span lang="sq">zyra kontakti në Shqipëri</span><span lang="en">contact offices in Albania</span></a></li>
+   <li><b><span lang="sq">22–23 dhjetor 2026</span><span lang="en">22–23 December 2026</span></b><span lang="sq">kontrolli i fundit i informacionit</span><span lang="en">information last checked</span></li>
+  </ul>
+ </div>
+</div>
 
 <section id="katalogu" class="band page">
  <div class="wrap">
@@ -234,8 +255,20 @@ footer.band{padding-block:20px}
 </section>
 
 <footer class="band">
- <div class="wrap">
-  <p><span lang="sq">Ky është një udhëzues i pavarur. Nuk është botim zyrtar i Bashkimit Evropian, i Qeverisë së Shqipërisë apo i ndonjë financuesi.</span><span lang="en">This is an independent guide. It is not an official publication of the European Union, the Government of Albania or any funder.</span></p>
+ <div class="wrap ft">
+  <div>
+   <a class="brand" href="#" data-p="katalogu"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="5"/><path d="M10 7h13v4H14v3h7v4h-7v7h-4z"/></svg><span><span lang="sq">Fondet për arsim dhe inovacion</span><span lang="en">Funding for education and innovation</span></span></a>
+   <p><span lang="sq">Ky është një udhëzues i pavarur. Nuk është botim zyrtar i Bashkimit Evropian, i Qeverisë së Shqipërisë apo i ndonjë financuesi.</span><span lang="en">This is an independent guide. It is not an official publication of the European Union, the Government of Albania or any funder.</span></p>
+  </div>
+  <nav class="fnav" aria-label="Faqet, në fund / Pages, footer">
+   <b><span lang="sq">Faqet</span><span lang="en">Pages</span></b>
+   <a href="#" data-p="katalogu"><span lang="sq">Katalogu i fondeve</span><span lang="en">Catalogue of funds</span></a>
+   <a href="#/hapat" data-p="hapat"><span lang="sq">Si të aplikoni</span><span lang="en">How to apply</span></a>
+   <a href="#/strukturat" data-p="strukturat"><span lang="sq">Kontaktet në Shqipëri</span><span lang="en">Contacts in Albania</span></a>
+   <a href="#/pas2027" data-p="pas2027"><span lang="sq">Pas vitit 2027</span><span lang="en">After 2027</span></a>
+   <a href="#/jashte" data-p="jashte"><span lang="sq">Fonde që nuk vlejnë</span><span lang="en">Funds that won’t work</span></a>
+   <a href="#/burimet" data-p="burimet"><span lang="sq">Burimet</span><span lang="en">Sources</span></a>
+  </nav>
  </div>
 </footer>
 
@@ -321,7 +354,8 @@ function side(){const t=r=>tx(r),L=LAB[S.lang];
 function setLang(l){S.lang=l;const d=document.documentElement;d.dataset.lang=l;d.lang=l;const o=l==='sq'?'en':'sq',b=$('l-sw');b.lang=o;b.textContent=o==='en'?'English':'Shqip';fill();render();side();title();save()}
 const PAGES=['katalogu','hapat','strukturat','pas2027','jashte','burimet'],BASE=document.title;
 function title(){const p=document.documentElement.dataset.page,a=document.querySelector(`nav.scroll a[data-p="${p}"] [lang="${S.lang}"]`);document.title=p==='katalogu'||!a?BASE:`${a.textContent} · ${BASE}`}
-function page(p,nav){if(!PAGES.includes(p))p='katalogu';const d=document.documentElement,ch=d.dataset.page!==p;d.dataset.page=p;
+function menu(o){$('hd').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)}
+function page(p,nav){if(!PAGES.includes(p))p='katalogu';const d=document.documentElement,ch=d.dataset.page!==p;d.dataset.page=p;menu(false);
  for(const a of document.querySelectorAll('nav.scroll a'))a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  title();if(!nav)return;
  if(ch)try{history.pushState(null,'',p==='katalogu'?location.pathname+location.search:'#/'+p)}catch(e){}
@@ -333,6 +367,8 @@ function bind(){
  $('l-sw').addEventListener('click',()=>setLang(S.lang==='sq'?'en':'sq'));
  document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();page(a.dataset.p,true)});
  for(const k of['popstate','hashchange'])addEventListener(k,()=>page(location.hash.slice(2)));
+ $('menu').addEventListener('click',()=>menu(!$('hd').classList.contains('open')));
+ addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
  $('ff').addEventListener('submit',e=>{e.preventDefault();apply()});
  $('q').addEventListener('input',e=>{D.q=e.target.value;clearTimeout(apply.t);apply.t=setTimeout(apply,200)});
  for(const k of['cat','who','focus','type'])$(k).addEventListener('change',e=>{D[k]=e.target.value;apply()});
@@ -348,7 +384,7 @@ async function start(d){
  let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
  Object.assign(S,st,d&&typeof d==='object'?d:{});if(!['sq','en'].includes(S.lang))S.lang='sq';if(!Array.isArray(S.exp))S.exp=[];if(!['cat','max'].includes(S.sort))S.sort='cat';S.open=!!S.open;for(const k of FK){if(k!=='open')S[k]=String(S[k]??'');D[k]=S[k]}
  bind();page(location.hash.slice(2));setLang(S.lang);
- try{const all=await load();F=all.filter(r=>r.kind==='fund');SUP=all.filter(r=>r.kind==='support');EXC=all.filter(r=>r.kind==='excluded');ready=true;render();side()}
+ try{const all=await load();F=all.filter(r=>r.kind==='fund');SUP=all.filter(r=>r.kind==='support');EXC=all.filter(r=>r.kind==='excluded');ready=true;render();side();$('n-f').textContent=F.length;$('n-s').textContent=SUP.length}
  catch(e){console.error(e);$('rows').innerHTML=`<tr><td colspan="5" class="empty full" data-l="">${esc(LAB[S.lang].fail)}</td></tr>`}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
