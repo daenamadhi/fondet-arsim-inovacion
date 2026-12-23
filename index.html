@@ -58,6 +58,10 @@ nav.scroll a[aria-current=page]{font-weight:800;box-shadow:inset 0 -3px var(--ac
 @media(max-width:1399px){.hd{grid-template-columns:1fr auto;grid-template-areas:"brand lang" "nav nav"}nav.scroll{justify-content:flex-start;border-top:1px solid var(--rule)}nav.scroll a{min-height:44px}}
 @media(max-width:900px){.hd{grid-template-columns:1fr auto auto;grid-template-areas:"brand menu lang" "nav nav nav";column-gap:14px}.menu{display:inline-flex}nav.scroll{display:none}.hd.open nav.scroll{display:flex;flex-direction:column;padding-block:6px}nav.scroll a[aria-current=page]{box-shadow:inset 3px 0 var(--accent);padding-left:12px}}
 .hero{padding-block:clamp(24px,3.4vw,44px)}
+/* Home title area: text on the left and the illustration on the right from 901px; the picture goes under the text on narrower screens. */
+.hg{display:grid;gap:clamp(20px,4vw,56px);align-items:center}
+.art{display:block;width:100%;height:auto;border-radius:10px}
+@media(min-width:901px){.hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .stats{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,56px)}
 .stats li{border-left:3px solid var(--accent);padding-left:14px;font-size:14px;color:var(--muted)}
 .stats b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.15;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -166,7 +170,8 @@ footer.band{padding-block:clamp(24px,3vw,40px)}
 </header>
 
 <div class="band hero">
- <div class="wrap">
+ <div class="wrap hg">
+  <div>
   <p class="ind"><span lang="sq">Udhëzues i pavarur</span><span lang="en">Independent guide</span></p>
   <h1><span lang="sq">Fondet e BE-së dhe ato ndërkombëtare për arsim dhe inovacion</span><span lang="en">EU and international funding for education and innovation</span></h1>
   <p class="lead"><span lang="sq">Ky udhëzues përmbledh fondet e Bashkimit Evropian dhe ato ndërkombëtare që institucionet shqiptare mund të përdorin për arsimin, kërkimin shkencor dhe inovacionin. Filtroni katalogun sipas llojit të institucionit tuaj, shihni shumën maksimale që jep çdo fond dhe hapeni për të parë kushtet, afatet, faqen e tij dhe ku aplikohet.</span><span lang="en">This guide brings together the EU and international funds that Albanian institutions can use for education, research and innovation. Filter the catalogue by your type of institution, see the maximum each fund pays, then open any fund to see its terms, deadlines, its own page and where to apply.</span></p>
@@ -174,6 +179,8 @@ footer.band{padding-block:clamp(24px,3vw,40px)}
    <li><b id="n-f">–</b><span lang="sq">fonde në katalog</span><span lang="en">funds in the catalogue</span></li>
    <li><a href="#/strukturat" data-p="strukturat"><b id="n-s">–</b><span lang="sq">zyra kontakti në Shqipëri</span><span lang="en">contact offices in Albania</span></a></li>
   </ul>
+  </div>
+  <img class="art" src="hero.webp" width="1100" height="848" alt="" decoding="async">
  </div>
 </div>
 
