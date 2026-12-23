@@ -55,11 +55,16 @@ nav.scroll a{display:flex;align-items:center;min-height:60px;text-decoration:non
 nav.scroll a[aria-current=page]{font-weight:700;box-shadow:inset 0 -3px var(--accent)}
 @media(max-width:1399px){.hd{grid-template-columns:1fr auto;grid-template-areas:"brand lang" "nav nav"}nav.scroll{justify-content:flex-start;border-top:1px solid var(--rule)}nav.scroll a{min-height:44px}}
 @media(max-width:900px){.hd{grid-template-columns:1fr auto auto;grid-template-areas:"brand menu lang" "nav nav nav";column-gap:14px}.menu{display:inline-flex}nav.scroll{display:none}.hd.open nav.scroll{display:flex;flex-direction:column;padding-block:6px}nav.scroll a[aria-current=page]{box-shadow:inset 3px 0 var(--accent);padding-left:12px}}
-.hero{padding-block:clamp(24px,3.4vw,44px)}
-/* Home title area: text on the left and the illustration on the right from 901px; the picture goes under the text on narrower screens. The picture has no frame: its edges fade into the band colour, and it runs a little past its column so that the faded part sits in the margins. */
+.hero{--py:clamp(24px,3.4vw,44px);--pl:max(5vw,16px,env(safe-area-inset-left,0px));--pr:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:var(--py);position:relative;isolation:isolate;overflow:hidden}
+/* Home title area. The illustration is part of the blue band, not a framed picture: it sits flush with the band's right and bottom edges, behind the text, and only its left side melts into the band colour (also its top, when it does not reach the top of the band). From 901px it stands to the right of the text, in a box that runs from the text column to the edge of the window; on narrower screens it goes under the text. */
 .hg{--g:clamp(20px,4vw,56px);display:grid;gap:var(--g);align-items:center}
-.art{--m:linear-gradient(90deg,#0000,#0003 5%,#000a 12%,#000 19%,#000 93%,#0000),linear-gradient(#0000,#0008 6%,#000 14%,#000 93%,#0000);display:block;justify-self:center;width:min(100% + 2*max(5vw,16px),640px);height:auto;-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
-@media(min-width:901px){.hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.art{justify-self:start;width:calc(100% + var(--g) + 3vw);margin-left:calc(-1*var(--g))}}
+.artbox{justify-self:end;width:min(100% + var(--pl) + var(--pr),640px);margin:0 calc(-1*var(--pr)) calc(-1*var(--py)) 0}
+.art{--m:linear-gradient(#0000,#0009 7%,#000 15%);display:block;width:100%;height:auto;-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media(min-width:641px){.art{--m:linear-gradient(#0000,#0009 7%,#000 15%),linear-gradient(90deg,#0000,#0002 6%,#0008 14%,#000 24%)}}
+@media(min-width:901px){.hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .artbox{position:absolute;z-index:-1;justify-self:stretch;align-self:stretch;top:0;bottom:0;right:max(0px,(100% - 1920px)/2);left:calc(var(--pl) + max(0px,(100% - var(--pl) - var(--pr) - 1240px)/2) + (min(100% - var(--pl) - var(--pr),1240px) - var(--g))*.5349 - var(--g));width:auto;margin:0;container-type:size}
+ .art{--m:linear-gradient(90deg,#0000,#0002 6%,#0008 14%,#000 24%),linear-gradient(#0000,#000 clamp(0px,(100cqh - 100cqw/1.4254)*4,15%));position:absolute;right:0;bottom:0;width:min(100cqw,100cqh*1.4254)}}
+@media(min-width:1921px){.art{--m:linear-gradient(90deg,#0000,#0002 6%,#0008 14%,#000 24%),linear-gradient(#0000,#000 clamp(0px,(100cqh - 100cqw/1.4254)*4,15%)),linear-gradient(270deg,#0000,#000 14%)}}
 /* In dark mode the picture is dimmed, so that its light sky does not glare against the dark band. */
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .art{filter:brightness(.72) contrast(1.08)}}
 :root[data-theme=dark] .art{filter:brightness(.72) contrast(1.08)}
@@ -83,7 +88,11 @@ input[type=search]:focus,select:focus{border-color:var(--ink)}
 .tbar{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:6px}
 .bar label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
-#count{font-weight:700;padding-block:4px}
+/* The number of funds in the list: a large figure, and a highlighted box while filters are on, so that it is plain the list has changed. */
+#count{font-weight:600;padding-block:4px}
+#count b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+#count.on{background:var(--soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:6px 14px;margin-block:6px}
+#count.on b{font-size:26px;color:var(--accent)}
 button.clear{font:inherit;font-size:15px;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
 table{width:100%;border-collapse:collapse}
 /* The column headings stay in view under the site header while the table scrolls. --hh is the header's height, set in bind(). The line under them is a box-shadow because the border of a collapsed table does not move with a sticky cell. */
@@ -183,7 +192,7 @@ footer.band{padding-block:clamp(24px,3vw,40px)}
    <li><a href="#/strukturat" data-p="strukturat"><b id="n-s">–</b><span lang="sq">zyra kontakti në Shqipëri</span><span lang="en">contact offices in Albania</span></a></li>
   </ul>
   </div>
-  <img class="art" src="hero-v2.webp" width="1300" height="912" alt="" decoding="async">
+  <div class="artbox"><img class="art" src="hero-v2.webp" width="1300" height="912" alt="" decoding="async"></div>
  </div>
 </div>
 
@@ -350,7 +359,7 @@ function detail(r){const L=LAB[S.lang],t=tx(r),d=(k,v,c)=>v?`<div><dt>${L.f[k]}<
 function render(){
  if(!ready)return;
  const L=LAB[S.lang],C=L.col,rows=F.filter(match);
- $('count').textContent=L.count(rows.length,F.length);
+ {const c=$('count'),ct=L.count(rows.length,F.length),i=(ct+' ').indexOf(' ');c.innerHTML=`<b>${esc(ct.slice(0,i))}</b>${esc(ct.slice(i))}`;c.classList.toggle('on',rows.length!==F.length)}
  const row=(r,flat)=>{const t=tx(r),x=S.exp.includes(r.id);
   return `<tr class="f"><td data-l="${esc(C.fund)}"><button type="button" class="nm" data-id="${esc(r.id)}" aria-expanded="${x}">${esc(r.name)}${r.short&&!r.name.includes(r.short)?` (${esc(r.short)})`:''}</button><small>${esc(r.funder)}${flat?` · ${esc(L.cat[r.cat])}`:''}</small></td><td class="mx" data-l="${esc(C.max)}">${esc(t.max||L.nomax)}</td><td data-l="${esc(C.who)}">${r.applicants.map(a=>esc(L.app[a]||a)).join(', ')}</td><td data-l="${esc(C.type)}">${r.type.map(a=>esc(L.type[a]||a)).join(', ')}</td><td data-l="${esc(C.status)}"><span class="st ${esc(r.status)}">${esc(L.status[r.status]||r.status)}</span><span class="nx">${esc(t.next)}</span></td></tr>`+(x?`<tr class="d"><td colspan="5" class="full" data-l="">${detail(r)}</td></tr>`:'')};
  let h='';
