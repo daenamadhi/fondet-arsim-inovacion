@@ -24,7 +24,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-lang=sq] [lang=en],:root[data-lang=en] [lang=sq]{display:none}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
+html{scroll-padding-top:calc(var(--hh,100px) + 56px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent)}
@@ -58,10 +58,13 @@ nav.scroll a[aria-current=page]{font-weight:800;box-shadow:inset 0 -3px var(--ac
 @media(max-width:1399px){.hd{grid-template-columns:1fr auto;grid-template-areas:"brand lang" "nav nav"}nav.scroll{justify-content:flex-start;border-top:1px solid var(--rule)}nav.scroll a{min-height:44px}}
 @media(max-width:900px){.hd{grid-template-columns:1fr auto auto;grid-template-areas:"brand menu lang" "nav nav nav";column-gap:14px}.menu{display:inline-flex}nav.scroll{display:none}.hd.open nav.scroll{display:flex;flex-direction:column;padding-block:6px}nav.scroll a[aria-current=page]{box-shadow:inset 3px 0 var(--accent);padding-left:12px}}
 .hero{padding-block:clamp(24px,3.4vw,44px)}
-/* Home title area: text on the left and the illustration on the right from 901px; the picture goes under the text on narrower screens. */
-.hg{display:grid;gap:clamp(20px,4vw,56px);align-items:center}
-.art{display:block;width:100%;height:auto;border-radius:10px}
-@media(min-width:901px){.hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+/* Home title area: text on the left and the illustration on the right from 901px; the picture goes under the text on narrower screens. The picture has no frame: its edges fade into the band colour, and it runs a little past its column so that the faded part sits in the margins. */
+.hg{--g:clamp(20px,4vw,56px);display:grid;gap:var(--g);align-items:center}
+.art{--m:linear-gradient(90deg,#0000,#0003 5%,#000a 12%,#000 19%,#000 93%,#0000),linear-gradient(#0000,#0008 6%,#000 14%,#000 93%,#0000);display:block;justify-self:center;width:min(100% + 2*max(5vw,16px),640px);height:auto;-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media(min-width:901px){.hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.art{justify-self:start;width:calc(100% + var(--g) + 3vw);margin-left:calc(-1*var(--g))}}
+/* In dark mode the picture is dimmed, so that its light sky does not glare against the dark band. */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .art{filter:brightness(.72) contrast(1.08)}}
+:root[data-theme=dark] .art{filter:brightness(.72) contrast(1.08)}
 .stats{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,56px)}
 .stats li{border-left:3px solid var(--accent);padding-left:14px;font-size:14px;color:var(--muted)}
 .stats b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.15;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -85,7 +88,8 @@ input[type=search]:focus,select:focus{border-color:var(--ink)}
 #count{font-weight:700;padding-block:4px}
 button.clear{font:inherit;font-size:15px;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
 table{width:100%;border-collapse:collapse}
-#list thead th{text-align:left;font-size:13px;font-weight:700;color:var(--muted);padding:10px 12px 8px 0;border-bottom:2.5px solid var(--ink)}
+/* The column headings stay in view under the site header while the table scrolls. --hh is the header's height, set in bind(). The line under them is a box-shadow because the border of a collapsed table does not move with a sticky cell. */
+#list thead th{position:sticky;top:var(--hh,60px);z-index:2;background:var(--panel);text-align:left;font-size:13px;font-weight:700;color:var(--muted);padding:10px 12px 10px 0;box-shadow:inset 0 -2.5px 0 var(--ink)}
 #list td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
 #list td:first-child{width:31%}
 #list td.mx{width:20%;font-weight:500}
@@ -180,7 +184,7 @@ footer.band{padding-block:clamp(24px,3vw,40px)}
    <li><a href="#/strukturat" data-p="strukturat"><b id="n-s">–</b><span lang="sq">zyra kontakti në Shqipëri</span><span lang="en">contact offices in Albania</span></a></li>
   </ul>
   </div>
-  <img class="art" src="hero.webp" width="1100" height="848" alt="" decoding="async">
+  <img class="art" src="hero-v2.webp" width="1300" height="912" alt="" decoding="async">
  </div>
 </div>
 
@@ -388,6 +392,7 @@ function bind(){
  $('clear').addEventListener('click',()=>{for(const k of FK)D[k]=S[k]=k==='open'?false:'';clearTimeout(apply.t);fill();render();save()});
  $('rows').addEventListener('click',e=>{const b=e.target.closest('button.nm');if(!b)return;const id=b.dataset.id;S.exp=S.exp.includes(id)?S.exp.filter(x=>x!==id):[...S.exp,id];render();document.querySelector(`button.nm[data-id="${CSS.escape(id)}"]`)?.focus()});
  addEventListener('claude:export',e=>{const L=LAB[S.lang],X=L.ex;e.detail.setRows('#list',F.map(r=>{const t=tx(r);return{[X.fund]:r.name,[X.funder]:r.funder,[X.cat]:L.cat[r.cat],[X.app]:r.applicants.map(a=>L.app[a]||a).join(', '),[X.type]:r.type.map(a=>L.type[a]||a).join(', '),[X.status]:L.status[r.status]||r.status,[X.next]:t.next||'',[X.max]:t.max||'',[X.maxeur]:r.max_eur??'',[L.f.what]:t.what||'',[L.f.alb]:t.alb||'',[L.f.size]:t.size||'',[L.f.cofin]:t.cofin||'',[L.f.calls]:t.calls||'',[L.f.how]:t.how||'',[L.f.contact]:t.contact||r.contact||'',[L.f.tip]:t.tip||'',[X.url]:r.url||'',[X.apply]:r.apply||r.url||''}}))});
+ const hd=document.querySelector('header.band');new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',Math.floor(hd.getBoundingClientRect().height)+'px')).observe(hd);
  window.claude?.hot?.snapshot?.(()=>S)}
 async function start(d){
  let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
