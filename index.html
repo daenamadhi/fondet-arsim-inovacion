@@ -90,11 +90,11 @@ input[type=search]:focus,select:focus{border-color:var(--ink)}
 .tbar{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:6px}
 .bar label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
-/* The number of funds in the list: a large figure, and a highlighted box while filters are on, so that it is plain the list has changed. */
+/* The number of funds in the list. While filters are on it sits in a highlighted box, with the figure in the accent colour, so that it is plain the list has changed. The figure is the same size as the text (a larger one looked too big). */
 #count{font-weight:600;padding-block:4px}
-#count b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
-#count.on{background:var(--soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:6px 14px;margin-block:6px}
-#count.on b{font-size:26px;color:var(--accent)}
+#count b{font-weight:700;font-variant-numeric:tabular-nums}
+#count.on{background:var(--soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:8px 14px;margin-block:6px}
+#count.on b{color:var(--accent)}
 button.clear{font:inherit;font-size:15px;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
 table{width:100%;border-collapse:collapse}
 /* The column headings stay in view under the site header while the table scrolls. --hh is the header's height, set in bind(). The line under them is a box-shadow because the border of a collapsed table does not move with a sticky cell. */
