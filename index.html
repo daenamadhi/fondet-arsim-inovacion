@@ -120,6 +120,7 @@ button.nm:hover{color:var(--accent)}
 .st.closing{color:var(--warn)}
 .st.ended{color:var(--muted);text-decoration:line-through}
 .nx{display:block;color:var(--muted);font-size:14px}
+.pn{display:block;color:var(--muted);font-size:14px;font-weight:600}
 tr.d td{background:var(--soft);padding:4px 16px 18px 1.1em!important}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px;margin:12px 0}
 dl div{padding:8px 0;border-bottom:1px solid var(--rule)}
@@ -310,6 +311,7 @@ sq:{
  f:{what:'Çfarë financon',alb:'Pozicioni i Shqipërisë',size:'Shumat dhe buxheti',cofin:'Bashkëfinancimi',calls:'Thirrjet dhe afatet',how:'Si aplikohet',contact:'Kontakti në Shqipëri',tip:'Këshillë'},
  all:'Të gjitha',allWho:'Të gjithë',official:'Faqja e këtij fondi',apply:'Ku aplikohet',sources:'Burimet',confl:'Besueshmëria e informacionit',
  unver:'Nuk u verifikua dot në kontrollin e dhjetorit 2026: kontrolloni faqen zyrtare',nomax:'—',
+ pall:'Vetëm si partner: aplikon pala e huaj',ponly:'vetëm si partner',
  sort:{cat:'Grupuar sipas financuesit',max:'Shuma më e madhe në fillim'},
  xmore:n=>`Shfaq të gjitha (${n})`,xless:'Shfaq më pak',xnone:'Asnjë fond në këtë listë nuk përputhet.',
  col:{fund:'Fondi',max:'Shuma maksimale',who:'Kush mund të aplikojë',type:'Lloji',status:'Statusi'},
@@ -326,6 +328,7 @@ en:{
  f:{what:'What it funds',alb:'Albania’s position',size:'Amounts and budget',cofin:'Co-financing',calls:'Calls and deadlines',how:'How to apply',contact:'Contact in Albania',tip:'Tip'},
  all:'All',allWho:'Everyone',official:'This fund’s page',apply:'Where to apply',sources:'Sources',confl:'Confidence in this information',
  unver:'Could not be re-verified in the December 2026 check: check the official page',nomax:'—',
+ pall:'Only as a partner: the foreign side applies',ponly:'only as a partner',
  sort:{cat:'Grouped by funder',max:'Largest amount first'},
  xmore:n=>`Show all (${n})`,xless:'Show fewer',xnone:'Nothing in this list matches.',
  col:{fund:'Fund',max:'Maximum amount',who:'Who can apply',type:'Type',status:'Status'},
@@ -354,6 +357,7 @@ function match(r){
  if(S.open&&r.status==='ended')return false;
  if(S.q){const t=tx(r),h=fold([r.name,r.short,r.parent,r.funder,t.what,t.alb,t.tip,t.max,(r.en||{}).what].join(' '));return fold(S.q).split(/\s+/).filter(Boolean).every(w=>h.includes(w))}
  return true}
+function pnote(r,L){const p=r.partner||[];return !p.length?'':p.length>=r.applicants.length?L.pall:p.map(a=>L.app[a]||a).join(', ')+': '+L.ponly}
 function detail(r){const L=LAB[S.lang],t=tx(r),d=(k,v,c)=>v?`<div><dt>${L.f[k]}</dt><dd${c?` class="${c}"`:''}>${v}</dd></div>`:'';
  const host=u=>String(u).replace(/^https?:\/\/(www\.)?/,'').split('/')[0],seen=new Set([host(r.url)]);
  const src=(r.sources||[]).filter(u=>/^https?:\/\//.test(u)&&!seen.has(host(u))&&seen.add(host(u))).slice(0,4).map(u=>`<a href="${url(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(', ');
@@ -363,8 +367,8 @@ function render(){
  if(!ready)return;
  const L=LAB[S.lang],C=L.col,rows=F.filter(match);
  {const c=$('count'),ct=L.count(rows.length,F.length),i=(ct+' ').indexOf(' ');c.innerHTML=`<b>${esc(ct.slice(0,i))}</b>${esc(ct.slice(i))}`;c.classList.toggle('on',rows.length!==F.length)}
- const row=(r,flat)=>{const t=tx(r),x=S.exp.includes(r.id);
-  return `<tr class="f"><td data-l="${esc(C.fund)}"><button type="button" class="nm" data-id="${esc(r.id)}" aria-expanded="${x}">${esc(r.name)}${r.short&&!r.name.includes(r.short)?` (${esc(r.short)})`:''}</button><small>${esc(r.funder)}${flat?` · ${esc(L.cat[r.cat])}`:''}</small></td><td class="mx" data-l="${esc(C.max)}">${esc(t.max||L.nomax)}</td><td data-l="${esc(C.who)}">${r.applicants.map(a=>esc(L.app[a]||a)).join(', ')}</td><td data-l="${esc(C.type)}">${r.type.map(a=>esc(L.type[a]||a)).join(', ')}</td><td data-l="${esc(C.status)}"><span class="st ${esc(r.status)}">${esc(L.status[r.status]||r.status)}</span><span class="nx">${esc(t.next)}</span></td></tr>`+(x?`<tr class="d"><td colspan="5" class="full" data-l="">${detail(r)}</td></tr>`:'')};
+ const row=(r,flat)=>{const t=tx(r),x=S.exp.includes(r.id),pn=pnote(r,L);
+  return `<tr class="f"><td data-l="${esc(C.fund)}"><button type="button" class="nm" data-id="${esc(r.id)}" aria-expanded="${x}">${esc(r.name)}${r.short&&!r.name.includes(r.short)?` (${esc(r.short)})`:''}</button><small>${esc(r.funder)}${flat?` · ${esc(L.cat[r.cat])}`:''}</small></td><td class="mx" data-l="${esc(C.max)}">${esc(t.max||L.nomax)}</td><td data-l="${esc(C.who)}">${r.applicants.map(a=>esc(L.app[a]||a)).join(', ')}${pn?`<span class="pn">${esc(pn)}</span>`:''}</td><td data-l="${esc(C.type)}">${r.type.map(a=>esc(L.type[a]||a)).join(', ')}</td><td data-l="${esc(C.status)}"><span class="st ${esc(r.status)}">${esc(L.status[r.status]||r.status)}</span><span class="nx">${esc(t.next)}</span></td></tr>`+(x?`<tr class="d"><td colspan="5" class="full" data-l="">${detail(r)}</td></tr>`:'')};
  let h='';
  if(S.sort==='max')h=[...rows].sort((a,b)=>(b.max_eur||0)-(a.max_eur||0)).map(r=>row(r,true)).join('');
  else for(const c of CATS){const g=rows.filter(r=>r.cat===c);if(!g.length)continue;
@@ -402,7 +406,7 @@ function bind(){
  $('xall').addEventListener('click',()=>{S.xall=!S.xall;side();if(!S.xall)$('jashte').scrollIntoView()});
  $('clear').addEventListener('click',()=>{for(const k of FK)D[k]=S[k]=k==='open'?false:'';clearTimeout(apply.t);fill();render();save()});
  $('rows').addEventListener('click',e=>{const b=e.target.closest('button.nm');if(!b)return;const id=b.dataset.id;S.exp=S.exp.includes(id)?S.exp.filter(x=>x!==id):[...S.exp,id];render();document.querySelector(`button.nm[data-id="${CSS.escape(id)}"]`)?.focus()});
- addEventListener('claude:export',e=>{const L=LAB[S.lang],X=L.ex;e.detail.setRows('#list',F.map(r=>{const t=tx(r);return{[X.fund]:r.name,[X.funder]:r.funder,[X.cat]:L.cat[r.cat],[X.app]:r.applicants.map(a=>L.app[a]||a).join(', '),[X.type]:r.type.map(a=>L.type[a]||a).join(', '),[X.status]:L.status[r.status]||r.status,[X.next]:t.next||'',[X.max]:t.max||'',[X.maxeur]:r.max_eur??'',[L.f.what]:t.what||'',[L.f.alb]:t.alb||'',[L.f.size]:t.size||'',[L.f.cofin]:t.cofin||'',[L.f.calls]:t.calls||'',[L.f.how]:t.how||'',[L.f.contact]:t.contact||r.contact||'',[L.f.tip]:t.tip||'',[X.url]:r.url||'',[X.apply]:r.apply||r.url||''}}))});
+ addEventListener('claude:export',e=>{const L=LAB[S.lang],X=L.ex;e.detail.setRows('#list',F.map(r=>{const t=tx(r);return{[X.fund]:r.name,[X.funder]:r.funder,[X.cat]:L.cat[r.cat],[X.app]:r.applicants.map(a=>L.app[a]||a).join(', ')+(pnote(r,L)?' ('+pnote(r,L)+')':''),[X.type]:r.type.map(a=>L.type[a]||a).join(', '),[X.status]:L.status[r.status]||r.status,[X.next]:t.next||'',[X.max]:t.max||'',[X.maxeur]:r.max_eur??'',[L.f.what]:t.what||'',[L.f.alb]:t.alb||'',[L.f.size]:t.size||'',[L.f.cofin]:t.cofin||'',[L.f.calls]:t.calls||'',[L.f.how]:t.how||'',[L.f.contact]:t.contact||r.contact||'',[L.f.tip]:t.tip||'',[X.url]:r.url||'',[X.apply]:r.apply||r.url||''}}))});
  const hd=document.querySelector('header.band');new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',Math.floor(hd.getBoundingClientRect().height)+'px')).observe(hd);
  window.claude?.hot?.snapshot?.(()=>S)}
 async function start(d){
