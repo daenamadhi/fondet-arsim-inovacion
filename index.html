@@ -53,6 +53,8 @@ header.band{padding-block:0;position:sticky;top:0;z-index:5;background:var(--pan
 nav.scroll{grid-area:nav;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 20px;font-size:15px;font-weight:500;white-space:nowrap}
 nav.scroll a{display:flex;align-items:center;min-height:60px;text-decoration:none}
 nav.scroll a[aria-current=page]{font-weight:700;box-shadow:inset 0 -3px var(--accent)}
+/* Just above the menu-button breakpoint the Albanian menu has only a few pixels to spare, so its links sit a little closer there. */
+@media(min-width:901px) and (max-width:1000px){nav.scroll{gap:0 16px}}
 @media(max-width:1399px){.hd{grid-template-columns:1fr auto;grid-template-areas:"brand lang" "nav nav"}nav.scroll{justify-content:flex-start;border-top:1px solid var(--rule)}nav.scroll a{min-height:44px}}
 @media(max-width:900px){.hd{grid-template-columns:1fr auto auto;grid-template-areas:"brand menu lang" "nav nav nav";column-gap:14px}.menu{display:inline-flex}nav.scroll{display:none}.hd.open nav.scroll{display:flex;flex-direction:column;padding-block:6px}nav.scroll a[aria-current=page]{box-shadow:inset 3px 0 var(--accent);padding-left:12px}}
 .hero{--py:clamp(24px,3.4vw,44px);--pl:max(5vw,16px,env(safe-area-inset-left,0px));--pr:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:var(--py);position:relative;isolation:isolate;overflow:hidden}
@@ -175,7 +177,7 @@ footer.band{padding-block:clamp(24px,3vw,40px)}
    <a href="#/hapat" data-p="hapat"><span lang="sq">Si të aplikoni</span><span lang="en">How to apply</span></a>
    <a href="#/strukturat" data-p="strukturat"><span lang="sq">Kontaktet në Shqipëri</span><span lang="en">Contacts in Albania</span></a>
    <a href="#/pas2027" data-p="pas2027"><span lang="sq">Pas vitit 2027</span><span lang="en">After 2027</span></a>
-   <a href="#/jashte" data-p="jashte"><span lang="sq">Fonde që nuk vlejnë</span><span lang="en">Funds that won’t work</span></a>
+   <a href="#/jashte" data-p="jashte"><span lang="sq">Fonde jo për Shqipërinë</span><span lang="en">Funds not for Albania</span></a>
    <a href="#/burimet" data-p="burimet"><span lang="sq">Burimet</span><span lang="en">Sources</span></a>
   </nav>
  </div>
@@ -246,7 +248,7 @@ footer.band{padding-block:clamp(24px,3vw,40px)}
 
 <section id="jashte" class="band page">
  <div class="wrap">
-   <h2><span lang="sq">Fonde që nuk vlejnë për Shqipërinë</span><span lang="en">Funds that won’t work for Albania</span></h2>
+   <h2><span lang="sq">Fonde jo për Shqipërinë</span><span lang="en">Funds not for Albania</span></h2>
    <p><span lang="sq">Fonde që përmenden shpesh, por që nuk janë të hapura për aplikantët shqiptarë ose nuk financojnë arsimin dhe inovacionin.</span><span lang="en">Often-mentioned funds that are closed to Albanian applicants or don’t fund education and innovation.</span></p>
    <label class="f xq"><span><span lang="sq">Kërko në këtë listë</span><span lang="en">Search this list</span></span><input type="search" id="xq" autocomplete="off"></label>
    <ul class="ruled" id="exc"></ul>
@@ -288,7 +290,7 @@ footer.band{padding-block:clamp(24px,3vw,40px)}
    <a href="#/hapat" data-p="hapat"><span lang="sq">Si të aplikoni</span><span lang="en">How to apply</span></a>
    <a href="#/strukturat" data-p="strukturat"><span lang="sq">Kontaktet në Shqipëri</span><span lang="en">Contacts in Albania</span></a>
    <a href="#/pas2027" data-p="pas2027"><span lang="sq">Pas vitit 2027</span><span lang="en">After 2027</span></a>
-   <a href="#/jashte" data-p="jashte"><span lang="sq">Fonde që nuk vlejnë</span><span lang="en">Funds that won’t work</span></a>
+   <a href="#/jashte" data-p="jashte"><span lang="sq">Fonde jo për Shqipërinë</span><span lang="en">Funds not for Albania</span></a>
    <a href="#/burimet" data-p="burimet"><span lang="sq">Burimet</span><span lang="en">Sources</span></a>
   </nav>
  </div>
